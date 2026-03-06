@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nan Ellin — Urban Design Scholar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --ink: #1A1714;
+    --terracotta: #B85C38;
+    --sage: #7A8C6E;
+    --warm-gray: #9B948A;
+    --light-line: #E2DAD0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--light-line);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 400; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--warm-gray); text-decoration: none;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    padding: 6rem 4rem 4rem 6rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--terracotta); margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.05;
+    margin-bottom: 1.8rem;
+  }
+  .hero-name em { font-style: italic; color: var(--terracotta); }
+  .hero-bio {
+    font-size: 1rem; line-height: 1.8; color: #4A4540;
+    max-width: 480px; margin-bottom: 2.5rem;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 3rem; }
+  .tag {
+    padding: 0.35rem 0.9rem; border: 1px solid var(--light-line);
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--warm-gray); border-radius: 2px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    padding: 0.9rem 2rem; background: var(--ink); color: var(--cream);
+    text-decoration: none; font-size: 0.8rem; letter-spacing: 0.12em;
+    text-transform: uppercase; border-radius: 2px;
+    transition: background 0.25s, transform 0.2s;
+    width: fit-content;
+  }
+  .hero-cta:hover { background: var(--terracotta); transform: translateY(-1px); }
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #D4C9B8 0%, #BFB5A4 50%, #A8A09A 100%);
+  }
+  .hero-right::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-image-overlay {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 3rem;
+    background: linear-gradient(to top, rgba(26,23,20,0.55) 0%, transparent 60%);
+  }
+  .hero-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-style: italic; font-weight: 300;
+    color: white; line-height: 1.5; max-width: 380px;
+  }
+  .hero-quote-attr {
+    margin-top: 0.8rem; font-size: 0.72rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(255,255,255,0.65);
+  }
+  /* decorative city lines */
+  .city-graphic {
+    position: absolute; top: 8%; right: 8%; opacity: 0.15;
+    width: 200px;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 6rem; }
+  .section-label {
+    font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--terracotta); margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after {
+    content: ''; flex: 0 0 40px; height: 1px; background: var(--terracotta);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; line-height: 1.2;
+    margin-bottom: 3rem;
+  }
+
+  /* ── BOOKS ── */
+  .books-section { background: white; }
+  .books-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 2rem;
+  }
+  .book-card {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .book-card:hover { transform: translateY(-6px); }
+  .book-cover {
+    aspect-ratio: 2/3; margin-bottom: 1rem; border-radius: 3px;
+    overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    display: flex; align-items: flex-end; padding: 1.5rem;
+    position: relative;
+  }
+  .book-cover-1 { background: linear-gradient(160deg, #2C3E50, #4A6274); }
+  .book-cover-2 { background: linear-gradient(160deg, #8B4513, #C0783A); }
+  .book-cover-3 { background: linear-gradient(160deg, #2D5A3D, #4A8B5C); }
+  .book-cover-4 { background: linear-gradient(160deg, #5A2D6B, #8B5A9E); }
+  .book-cover-5 { background: linear-gradient(160deg, #1A3A4A, #2E6B8A); }
+  .book-cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .book-title-on-cover {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 400; color: white;
+    line-height: 1.3; position: relative; z-index: 1;
+  }
+  .book-meta { padding: 0 0.2rem; }
+  .book-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem;
+  }
+  .book-publisher {
+    font-size: 0.75rem; color: var(--warm-gray); text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── ARTICLES ── */
+  .articles-section { background: var(--cream); }
+  .filter-bar {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem;
+  }
+  .filter-btn {
+    padding: 0.4rem 1.1rem; border: 1px solid var(--light-line);
+    background: transparent; font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--warm-gray); border-radius: 2px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--ink); color: var(--cream); border-color: var(--ink);
+  }
+  .articles-list { display: flex; flex-direction: column; gap: 0; }
+  .article-row {
+    display: grid; grid-template-columns: 80px 1fr auto;
+    align-items: baseline; gap: 2rem;
+    padding: 1.5rem 0; border-bottom: 1px solid var(--light-line);
+    transition: background 0.2s; cursor: pointer;
+  }
+  .article-row:hover { background: rgba(184,92,56,0.04); }
+  .article-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem; color: var(--warm-gray); font-style: italic;
+  }
+  .article-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 400;
+  }
+  .article-title span { font-weight: 600; }
+  .article-journal { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--warm-gray); margin-top: 0.2rem; }
+  .article-tag {
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--terracotta); padding: 0.25rem 0.6rem;
+    border: 1px solid var(--terracotta); border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  /* ── ABOUT ── */
+  .about-section {
+    background: var(--ink); color: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center;
+  }
+  .about-section .section-label { color: var(--terracotta); }
+  .about-section .section-label::after { background: var(--terracotta); }
+  .about-section .section-title { color: var(--cream); }
+  .about-text { font-size: 1rem; line-height: 1.9; color: #C8C0B6; }
+  .about-text p + p { margin-top: 1.2rem; }
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .timeline-item {
+    display: grid; grid-template-columns: 100px 1fr;
+    gap: 1.5rem; padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .timeline-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem; color: var(--terracotta); font-style: italic;
+    padding-top: 0.1rem;
+  }
+  .timeline-role { font-size: 0.9rem; font-weight: 500; color: var(--cream); }
+  .timeline-org { font-size: 0.78rem; color: #8A8078; margin-top: 0.2rem; }
+
+  /* ── DESIGN ── */
+  .design-section { background: #F0EBE3; }
+  .design-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  }
+  .design-card {
+    background: white; border-radius: 4px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .design-card:hover {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    transform: translateY(-4px);
+  }
+  .design-card:first-child { grid-column: span 2; }
+  .design-visual {
+    height: 220px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .design-card:first-child .design-visual { height: 320px; }
+  .dv-1 {
+    background: linear-gradient(135deg, #E8D5B7 0%, #D4B896 50%, #BC9A74 100%);
+  }
+  .dv-2 { background: linear-gradient(135deg, #C5D5C5 0%, #8FAF8F 100%); }
+  .dv-3 { background: linear-gradient(135deg, #D5C5E0 0%, #A88FBF 100%); }
+  .design-visual-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-style: italic; color: rgba(255,255,255,0.35);
+    text-align: center; line-height: 1.2;
+  }
+  .design-caption { padding: 1.5rem; }
+  .design-caption h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; margin-bottom: 0.4rem;
+  }
+  .design-caption p { font-size: 0.82rem; color: var(--warm-gray); line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--terracotta);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 2rem; padding: 4rem 6rem;
+  }
+  .contact-left h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 300; color: white;
+  }
+  .contact-left p { color: rgba(255,255,255,0.75); margin-top: 0.5rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.6rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.8rem;
+    color: white; text-decoration: none; font-size: 0.85rem;
+    opacity: 0.85; transition: opacity 0.2s;
+  }
+  .contact-link:hover { opacity: 1; }
+  .contact-link-icon {
+    width: 32px; height: 32px; border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); padding: 2rem 6rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p { font-size: 0.72rem; color: #5A5550; letter-spacing: 0.08em; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * { animation: fadeUp 0.8s ease both; }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero-name { animation-delay: 0.25s; }
+  .hero-bio { animation-delay: 0.4s; }
+  .hero-tags { animation-delay: 0.5s; }
+  .hero-cta { animation-delay: 0.6s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 7rem 2rem 3rem; }
+    .hero-right { height: 340px; }
+    section { padding: 4rem 2rem; }
+    .about-section { grid-template-columns: 1fr; gap: 3rem; }
+    .contact-section { padding: 3rem 2rem; }
+    footer { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .article-row { grid-template-columns: 60px 1fr; }
+    .article-tag { display: none; }
+    .design-grid { grid-template-columns: 1fr; }
+    .design-card:first-child { grid-column: span 1; }
+  }
+
+  /* ── DEMO BADGE ── */
+  .demo-badge {
+    position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 999;
+    background: var(--ink); color: var(--cream);
+    padding: 0.6rem 1.1rem; border-radius: 2px;
+    font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    border: 1px solid var(--terracotta);
+  }
+  .demo-badge span { color: var(--terracotta); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Nan Ellin</a>
+  <ul class="nav-links">
+    <li><a href="#books">Books</a></li>
+    <li><a href="#articles">Articles</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#design">Design</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Urban Design Scholar · Author · Educator</div>
+    <h1 class="hero-name">Nan<br><em>Ellin</em></h1>
+    <p class="hero-bio">
+      Dean Emeritus and Professor of Urban Design at the University of Colorado Denver.
+      Author, editor, and leading voice on integral urbanism, design for human flourishing,
+      and the intersection of health and the built environment.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">Urban Design</span>
+      <span class="tag">Integral Urbanism</span>
+      <span class="tag">Design + Health</span>
+      <span class="tag">Planning</span>
+      <span class="tag">Architecture</span>
+    </div>
+    <a class="hero-cta" href="#books">
+      Explore the Work
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+  <div class="hero-right">
+    <svg class="city-graphic" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="80" width="20" height="80" fill="white"/>
+      <rect x="14" y="60" width="12" height="80" fill="white"/>
+      <rect x="40" y="50" width="30" height="110" fill="white"/>
+      <rect x="44" y="30" width="8" height="130" fill="white"/>
+      <rect x="80" y="70" width="25" height="90" fill="white"/>
+      <rect x="115" y="40" width="35" height="120" fill="white"/>
+      <rect x="120" y="20" width="10" height="140" fill="white"/>
+      <rect x="160" y="60" width="28" height="100" fill="white"/>
+    </svg>
+    <div class="hero-image-overlay">
+      <p class="hero-quote">"Cities are the greatest works of art we make together."</p>
+      <p class="hero-quote-attr">— Nan Ellin, Integral Urbanism</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKS -->
+<section class="books-section" id="books">
+  <div class="section-label">Publications</div>
+  <h2 class="section-title">Books</h2>
+  <div class="books-grid">
+    <div class="book-card">
+      <div class="book-cover book-cover-1">
+        <div class="book-title-on-cover">Integral Urbanism</div>
+      </div>
+      <div class="book-meta">
+        <div class="book-name">Integral Urbanism</div>
+        <div class="book-publisher">Routledge</div>
+      </div>
+    </div>
+    <div class="book-card">
+      <div class="book-cover book-cover-2">
+        <div class="book-title-on-cover">Architecture of Fear</div>
+      </div>
+      <div class="book-meta">
+        <div class="book-name">Architecture of Fear</div>
+        <div class="book-publisher">Princeton Architectural Press</div>
+      </div>
+    </div>
+    <div class="book-card">
+      <div class="book-cover book-cover-3">
+        <div class="book-title-on-cover">Postmodern Urbanism</div>
+      </div>
+      <div class="book-meta">
+        <div class="book-name">Postmodern Urbanism</div>
+        <div class="book-publisher">Princeton Architectural Press</div>
+      </div>
+    </div>
+    <div class="book-card">
+      <div class="book-cover book-cover-4">
+        <div class="book-title-on-cover">Good Urbanism</div>
+      </div>
+      <div class="book-meta">
+        <div class="book-name">Good Urbanism</div>
+        <div class="book-publisher">Island Press</div>
+      </div>
+    </div>
+    <div class="book-card">
+      <div class="book-cover book-cover-5">
+        <div class="book-title-on-cover">Urban Design: A Typology</div>
+      </div>
+      <div class="book-meta">
+        <div class="book-name">Urban Design: A Typology</div>
+        <div class="book-publisher">Routledge</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section class="articles-section" id="articles">
+  <div class="section-label">Scholarship</div>
+  <h2 class="section-title">Articles & Essays</h2>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterArticles('all', this)">All</button>
+    <button class="filter-btn" onclick="filterArticles('urbanism', this)">Urbanism</button>
+    <button class="filter-btn" onclick="filterArticles('health', this)">Design + Health</button>
+    <button class="filter-btn" onclick="filterArticles('planning', this)">Planning</button>
+    <button class="filter-btn" onclick="filterArticles('theory', this)">Theory</button>
+  </div>
+  <div class="articles-list" id="articles-list">
+    <!-- injected by JS -->
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div>
+    <div class="section-label">Biography</div>
+    <h2 class="section-title">Shaping Cities,<br>Shaping Ideas</h2>
+    <div class="about-text">
+      <p>Nan Ellin is Dean Emeritus and Professor of Urban Design at the University of Colorado Denver's College of Architecture and Planning. She holds a Ph.D. in Urban Design from Columbia University and a B.A. from Bryn Mawr College.</p>
+      <p>Her work explores how cities can be designed to foster human flourishing—drawing together urbanism, health, ecology, and social equity. She is the co-director of Design/HEALth and serves on the Denver Design Advisory Board.</p>
+      <p>As Dean she guided the college through a transformative period, expanding interdisciplinary research and elevating design's role in regional development. Her books have been translated into multiple languages and are taught worldwide.</p>
+    </div>
+  </div>
+  <div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2025–</div>
+        <div>
+          <div class="timeline-role">Dean Emeritus & Professor</div>
+          <div class="timeline-org">University of Colorado Denver</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2025–</div>
+        <div>
+          <div class="timeline-role">Co-Director, Design/HEALth</div>
+          <div class="timeline-org">Colorado, USA</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2017–2023</div>
+        <div>
+          <div class="timeline-role">Dean, College of Architecture & Planning</div>
+          <div class="timeline-org">University of Colorado Denver</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2015–2017</div>
+        <div>
+          <div class="timeline-role">Dean, CAPPA</div>
+          <div class="timeline-org">University of Texas at Arlington</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2010–2014</div>
+        <div>
+          <div class="timeline-role">Department Chair, Urban Planning</div>
+          <div class="timeline-org">University of Utah</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN WORK -->
+<section class="design-section" id="design">
+  <div class="section-label">Projects</div>
+  <h2 class="section-title">Design & Practice</h2>
+  <div class="design-grid">
+    <div class="design-card">
+      <div class="design-visual dv-1">
+        <div class="design-visual-text">Integral<br>Urbanism<br>in Practice</div>
+      </div>
+      <div class="design-caption">
+        <h3>Urban Revitalization Studio — Denver</h3>
+        <p>Applied integral urbanism principles to Denver's Five Points neighborhood, connecting cultural heritage with contemporary development strategies and community health outcomes.</p>
+      </div>
+    </div>
+    <div class="design-card">
+      <div class="design-visual dv-2">
+        <div class="design-visual-text">Design<br>+ Health</div>
+      </div>
+      <div class="design-caption">
+        <h3>Design/HEALth Initiative</h3>
+        <p>Co-directing interdisciplinary research connecting built environment design with measurable public health metrics across Colorado communities.</p>
+      </div>
+    </div>
+    <div class="design-card">
+      <div class="design-visual dv-3">
+        <div class="design-visual-text">Advisory</div>
+      </div>
+      <div class="design-caption">
+        <h3>Denver Design Advisory Board</h3>
+        <p>Providing expert guidance on design quality and urban development decisions shaping Denver's public realm since 2025.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-left">
+    <h2>Get in Touch</h2>
+    <p>University of Colorado Denver · College of Architecture and Planning</p>
+  </div>
+  <div class="contact-links">
+    <a class="contact-link" href="mailto:Nan.Ellin@ucdenver.edu">
+      <div class="contact-link-icon">✉</div>
+      Nan.Ellin@ucdenver.edu
+    </a>
+    <a class="contact-link" href="#">
+      <div class="contact-link-icon">in</div>
+      LinkedIn Profile
+    </a>
+    <a class="contact-link" href="#">
+      <div class="contact-link-icon">↗</div>
+      CU Denver Faculty Page
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Nan Ellin. All rights reserved.</p>
+  <p>University of Colorado Denver · College of Architecture and Planning</p>
+</footer>
+
+<!-- DEMO BADGE -->
+<div class="demo-badge">Website <span>Demo</span> · Prototype</div>
+
+<script>
+const articles = [
+  { year: "2024", title: "Design for Human Flourishing in Post-Pandemic Cities", journal: "Journal of Urban Design", category: "health" },
+  { year: "2023", title: "Integral Urbanism Revisited: Two Decades Later", journal: "Urban Studies", category: "urbanism" },
+  { year: "2022", title: "Health, Equity and the Built Environment", journal: "Planning Theory & Practice", category: "health" },
+  { year: "2021", title: "Resilient Cities and the Role of Urban Designers", journal: "Urban Design International", category: "planning" },
+  { year: "2020", title: "Towards a Theory of the Good City", journal: "Journal of Planning Education", category: "theory" },
+  { year: "2019", title: "Connective Tissue: Design Strategies for Urban Cohesion", journal: "Places Journal", category: "urbanism" },
+  { year: "2018", title: "The Planner as Integrator: Rethinking Professional Roles", journal: "JAPA", category: "planning" },
+  { year: "2017", title: "Fear, Safety and Urban Form", journal: "Architecture & Culture", category: "theory" },
+  { year: "2015", title: "Integral Urbanism: Creating Space for Emergence", journal: "Landscape & Urban Planning", category: "urbanism" },
+  { year: "2012", title: "Postmodern Urbanism: Reconsidered", journal: "Urban Design Quarterly", category: "theory" },
+];
+
+const categoryLabel = { urbanism: "Urbanism", health: "Design + Health", planning: "Planning", theory: "Theory" };
+
+function renderArticles(filter) {
+  const list = document.getElementById('articles-list');
+  const filtered = filter === 'all' ? articles : articles.filter(a => a.category === filter);
+  list.innerHTML = filtered.map(a => `
+    <div class="article-row">
+      <div class="article-year">${a.year}</div>
+      <div>
+        <div class="article-title">${a.title}</div>
+        <div class="article-journal">${a.journal}</div>
+      </div>
+      <div class="article-tag">${categoryLabel[a.category]}</div>
+    </div>
+  `).join('');
+}
+
+function filterArticles(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderArticles(cat);
+}
+
+renderArticles('all');
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.book-card, .design-card, .timeline-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
